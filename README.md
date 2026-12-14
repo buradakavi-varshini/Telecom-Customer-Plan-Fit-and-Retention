@@ -1,92 +1,163 @@
-# Telecom Customer Plan Fit and Retention
+# Telecom Customer Intelligence
 
+### UC05 – Telecom Customer Plan Fit & Retention
 **Team:** HUB-B8  
-**Use Case:** UC05  
-**Project:** Telecom Customer Plan Fit and Retention  
-**Business scenario:** NovaLink Mobile  
-**Tools:** Python, Pandas, NumPy, SQLite, Scikit-learn, TensorFlow/Keras, Matplotlib, Seaborn
+**Business Scenario:** NovaLink Mobile
 
-## Project Overview
+An end-to-end data analytics and machine learning project focused on understanding telecom customer behaviour, predicting customer churn, and improving retention strategies.
 
-This project studies customer plan usage and retention using a simulated telecom dataset covering January–December 2025. The main business question is: **Which customers should the retention team review first when it can contact at most 8% of eligible customers?**
+The project uses a simulated dataset of **600,000 customer records** and covers data preprocessing, SQL, exploratory data analysis, statistical analysis, machine learning, deep learning, and business insights.
 
-We clean customer records, explore churn patterns, compare predictive models, group customers by usage behaviour, and estimate next-month data usage. Predictions are intended to support staff decisions, not automatically trigger retention offers.
+---
+
+## Project Objective
+
+Identify customers who are likely to leave the telecom company within the next 30 days and prioritize the highest-risk customers for review.
+
+The retention team can review only **8% of eligible customers**, making effective prioritization important.
 
 ## Project Workflow
 
-1. Retrieve a JSONL batch using HTTP GET from a local server.
-2. Inspect the dataset, remove exact duplicates, standardize categories, and handle invalid or missing values.
-3. Use SQLite queries, KPIs, charts, and statistical tests to explore churn patterns.
-4. Split data by time: **train (Jan–Aug 2025), validation (Sep–Oct 2025), test (Nov–Dec 2025)**.
-5. Compare **Logistic Regression, Gradient Boosting, and a Keras MLP** for churn prediction.
-6. Evaluate the highest-risk **8% review queue** and compare simulated business costs.
-7. Create **four K-Means customer segments** and predict next-month usage with regression.
-8. Review prediction errors, limitations, and potential next experiments.
+### 1. Data Cleaning & Preprocessing
+- Collected JSONL data using HTTP GET.
+- Removed 7,200 duplicate records.
+- Handled missing and invalid values.
+- Standardized categorical features.
+- Performed data validation and quality checks.
+
+### 2. Exploratory Data Analysis & SQL
+- Analyzed customer churn across different plans.
+- Calculated churn rates and business KPIs.
+- Visualized customer usage and service patterns.
+- Performed SQL queries using SQLite.
+
+### 3. Statistical Analysis
+- Calculated a 95% confidence interval.
+- Performed two-proportion Z-tests.
+- Compared churn rates across contract and plan categories.
+
+### 4. Machine Learning & Deep Learning
+- Logistic Regression
+- Gradient Boosting
+- Multi-Layer Perceptron (MLP)
+- K-Means Clustering
+- Regression for next-month data usage prediction
+
+### 5. Model Evaluation
+- Used time-based training, validation, and testing.
+- Evaluated models using ROC-AUC, PR-AUC, precision, and recall.
+- Selected the best model using validation results.
+- Analyzed prediction errors and simulated business costs.
+
+---
 
 ## Key Results
 
-The following figures are reported in the project's Sponsor Summary:
+| Metric | Result |
+|---|---|
+| Total Records | 600,000 |
+| Records After Cleaning | 592,800 |
+| Selected Model | Gradient Boosting |
+| Test ROC-AUC | 0.7427 |
+| Test PR-AUC | 0.4112 |
+| Precision at 8% | 51.84% |
+| Recall at 8% | 24.22% |
+| Customers Selected for Review | 8,411 |
+| Simulated Cost Reduction | 22.63% |
 
-| Measure | Result |
-|---|---:|
-| Raw records | 600,000 |
-| Exact duplicates removed | 7,200 |
-| Observed churn rate (known outcomes) | 16.92% |
-| Selected churn model | Gradient Boosting |
-| Final test ROC-AUC | 0.7427 |
-| Final test PR-AUC | 0.4112 |
-| Precision in top 8% test queue | 51.84% |
-| Recall in top 8% test queue | 24.22% |
-| Test accounts in review queue | 8,411 |
-| Next-month usage prediction test MAE | 4.30 GB |
-| Next-month usage prediction test RMSE | 8.06 GB |
+*The cost reduction is based on a simulated scenario, not actual financial savings.*
 
-**Interpretation:** The 8% review queue identifies some churners, but misses most customers who churn. Its simulated cost advantage is **not measured financial savings** and does not prove that outreach prevents churn.
+---
 
-## Repository Files
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Database | SQLite, SQL |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Statistics | SciPy |
+| Environment | Jupyter Notebook |
+
+---
+
+## Repository Structure
 
 ```text
 Telecom-Customer-Plan-Fit-and-Retention/
-├── README.md
+│
 ├── HUB-B8_UC05_Telecom_Plan_Fit_Analysis.ipynb
-├── HUB-B8_UC05_Model_Card.pdf
+├── HUB-B8_UC05_Output_Results.csv
 ├── HUB-B8_UC05_Summary.pdf
-└── HUB-B8_UC05_Output_Results.csv
+├── HUB-B8_UC05_Model_Card.pdf
+├── requirements.txt
+└── README.md
 ```
 
-- **Notebook:** Data preparation, analysis, modelling, evaluation, and visualizations.
-- **Model Card:** Intended use, model selection, performance, limitations, and human oversight.
-- **Sponsor Summary:** Business question, findings, risks, and recommended next steps.
-- **Output Results CSV:** A summary of project results; **not** the full customer dataset.
-
-> File names in this section reflect the planned GitHub upload. Adjust them if your uploaded names differ.
+---
 
 ## How to Run
 
-1. Open the notebook in Jupyter Notebook or JupyterLab.
-2. Install the Python packages used in the notebook:
+**1. Clone the repository**
 
-   ```bash
-   pip install pandas numpy requests matplotlib seaborn scipy statsmodels scikit-learn tensorflow
-   ```
+```bash
+git clone https://github.com/buradakavi-varshini/Telecom-Customer-Plan-Fit-and-Retention.git
+```
 
-3. Obtain the **UC05 simulated JSONL dataset** from the course materials. It is not included in this repository.
-4. The notebook's first cell expects a local HTTP server at `http://127.0.0.1:8000/` serving `UC05_Telecom_Plan_Fit_Unclean_600k.jsonl`. Start a server from the dataset folder with:
+**2. Open the project directory**
 
-   ```bash
-   python -m http.server 8000
-   ```
+```bash
+cd Telecom-Customer-Plan-Fit-and-Retention
+```
 
-5. Run notebook cells in order. A full run requires the dataset, a working local server, and enough memory for model training.
+**3. Install dependencies**
 
-## Limitations and Responsible Use
+```bash
+pip install -r requirements.txt
+```
 
-- The dataset is **simulated**; findings should not be generalized to a real telecom provider.
-- A high churn score is a prediction, not proof that a customer will leave.
-- The top 8% queue cannot capture every churner; false positives also occur.
-- Contract-related differences are **associations, not causal effects**.
-- Business costs use classroom assumptions rather than real currency or demonstrated savings.
-- A human should review account history and context before contacting customers.
-- A controlled experiment is needed to test whether a retention action actually reduces churn.
+**4. Launch Jupyter Notebook**
+
+```bash
+jupyter notebook
+```
+
+Open the `.ipynb` file and run the cells in order.
+
+**Note:** The original dataset must be available through the configured data source to reproduce the analysis.
+
+---
+
+## Project Deliverables
+
+- Jupyter Notebook with complete analysis
+- Data cleaning and preprocessing
+- SQL queries and visualizations
+- Statistical hypothesis testing
+- Machine learning and deep learning models
+- Customer segmentation
+- Regression analysis
+- Model evaluation and business insights
+- Output Results CSV
+- Model Card and Sponsor Summary
+
+---
+
+## Business Recommendation
+
+Use the Gradient Boosting model to prioritize the top **8% of customers** with the highest predicted churn risk.
+
+The retention team should review customer history, contract details, and service quality before deciding on appropriate actions.
+
+A controlled experiment is recommended to measure whether retention interventions actually reduce churn.
+
+---
+
+## Conclusion
+
+This project demonstrates how data analytics and predictive modelling can support customer retention decisions. By combining statistical analysis, machine learning, and deep learning, it provides a practical approach to identifying high-risk customers and making better use of limited review capacity.
 
 
