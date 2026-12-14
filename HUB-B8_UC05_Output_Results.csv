@@ -1,0 +1,81 @@
+section,group,metric,value,unit
+Data quality and split,Overall,Raw records,600000.0,records
+Data quality and split,Overall,Exact duplicates removed,7200.0,records
+Data quality and split,Overall,Cleaned records,592800.0,records
+Data quality and split,Overall,Known churn outcomes,582576.0,records
+Data quality and split,Overall,Churned customers,98561.0,records
+Data quality and split,Overall,Unknown churn outcomes,10224.0,records
+Data quality and split,Overall,Training records,372602.0,records
+Data quality and split,Overall,Validation records,104830.0,records
+Data quality and split,Overall,Test records,105144.0,records
+Churn statistics,Overall,Observed churn rate,16.92,%
+Churn statistics,Overall,95% CI lower,16.82,%
+Churn statistics,Overall,95% CI upper,17.01,%
+Churn statistics,Overall,Annual contract churn,13.06,%
+Churn statistics,Overall,Month-to-month churn,20.61,%
+Plan KPIs,Basic,Customers,165950.0,records
+Plan KPIs,Basic,Known outcomes,163040.0,records
+Plan KPIs,Basic,Churned,27440.0,records
+Plan KPIs,Basic,Monthly fees snapshot sum,38281070.0,INR
+Plan KPIs,Basic,Mean usage,3.77,GB
+Plan KPIs,Standard,Customers,200706.0,records
+Plan KPIs,Standard,Known outcomes,197239.0,records
+Plan KPIs,Standard,Churned,33343.0,records
+Plan KPIs,Standard,Monthly fees snapshot sum,92815240.0,INR
+Plan KPIs,Standard,Mean usage,14.2,GB
+Plan KPIs,Premium,Customers,148691.0,records
+Plan KPIs,Premium,Known outcomes,146183.0,records
+Plan KPIs,Premium,Churned,24889.0,records
+Plan KPIs,Premium,Monthly fees snapshot sum,123873400.0,INR
+Plan KPIs,Premium,Mean usage,37.74,GB
+Plan KPIs,Unlimited,Customers,77453.0,records
+Plan KPIs,Unlimited,Known outcomes,76114.0,records
+Plan KPIs,Unlimited,Churned,12889.0,records
+Plan KPIs,Unlimited,Monthly fees snapshot sum,93302590.0,INR
+Plan KPIs,Unlimited,Mean usage,89.94,GB
+Validation classification,Logistic Regression,Accuracy,0.7022,ratio
+Validation classification,Logistic Regression,Precision,0.3149,ratio
+Validation classification,Logistic Regression,Recall,0.6454,ratio
+Validation classification,Logistic Regression,F1,0.4233,ratio
+Validation classification,Logistic Regression,ROC-AUC,0.7411,ratio
+Validation classification,Logistic Regression,PR-AUC,0.3908,ratio
+Validation classification,Logistic Regression,Precision@8%,0.5068,ratio
+Validation classification,Logistic Regression,Recall@8%,0.2395,ratio
+Validation classification,Logistic Regression,Simulated cost,1378866.0,cost units
+Validation classification,Gradient Boosting,Accuracy,0.6999,ratio
+Validation classification,Gradient Boosting,Precision,0.3145,ratio
+Validation classification,Gradient Boosting,Recall,0.6549,ratio
+Validation classification,Gradient Boosting,F1,0.4249,ratio
+Validation classification,Gradient Boosting,ROC-AUC,0.7439,ratio
+Validation classification,Gradient Boosting,PR-AUC,0.4119,ratio
+Validation classification,Gradient Boosting,Precision@8%,0.5234,ratio
+Validation classification,Gradient Boosting,Recall@8%,0.2473,ratio
+Validation classification,Gradient Boosting,Simulated cost,1364271.0,cost units
+Validation classification,Keras MLP,Accuracy,0.7035,ratio
+Validation classification,Keras MLP,Precision,0.3161,ratio
+Validation classification,Keras MLP,Recall,0.646,ratio
+Validation classification,Keras MLP,F1,0.4245,ratio
+Validation classification,Keras MLP,ROC-AUC,0.7419,ratio
+Validation classification,Keras MLP,PR-AUC,0.4061,ratio
+Validation classification,Keras MLP,Precision@8%,0.516,ratio
+Validation classification,Keras MLP,Recall@8%,0.2438,ratio
+Validation classification,Keras MLP,Simulated cost,1370781.0,cost units
+Final test classification,Gradient Boosting,Accuracy,0.7004,ratio
+Final test classification,Gradient Boosting,Precision,0.3172,ratio
+Final test classification,Gradient Boosting,Recall,0.6506,ratio
+Final test classification,Gradient Boosting,F1,0.4265,ratio
+Final test classification,Gradient Boosting,ROC-AUC,0.7427,ratio
+Final test classification,Gradient Boosting,PR-AUC,0.4112,ratio
+Final test classification,Gradient Boosting,Review queue,8411.0,records
+Final test classification,Gradient Boosting,Precision@8%,0.5184,ratio
+Final test classification,Gradient Boosting,Recall@8%,0.2422,ratio
+Final test classification,Gradient Boosting,Missed churners in queue strategy,13642.0,records
+Final test classification,Gradient Boosting,Unnecessary contacts,4051.0,records
+Final test classification,Gradient Boosting,Simulated cost,1392866.0,cost units
+Business scenario,Overall,No-contact simulated cost,1800200.0,cost units
+Business scenario,Overall,8% queue simulated cost,1392866.0,cost units
+Business scenario,Overall,Scenario cost difference,407334.0,cost units
+Regression test,Median baseline,Test MAE,21.731,GB
+Regression test,Median baseline,Test RMSE,39.361,GB
+Regression test,Gradient Boosting,Test MAE,4.298,GB
+Regression test,Gradient Boosting,Test RMSE,8.063,GB
