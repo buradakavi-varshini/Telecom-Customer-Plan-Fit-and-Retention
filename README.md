@@ -89,10 +89,4 @@ Telecom-Customer-Plan-Fit-and-Retention/
 - A human should review account history and context before contacting customers.
 - A controlled experiment is needed to test whether a retention action actually reduces churn.
 
-## Team
 
-**HUB-B8** — Add team member names and contributions here before final submission.
-
-## Documentation
-
-See the **Model Card** and **Sponsor Summary** PDFs for detailed evaluation and business interpretation.
